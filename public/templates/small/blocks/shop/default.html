@@ -1,0 +1,343 @@
+
+<style>
+  /* ===== SHOP THE LOOK ===== */
+  .shop-look {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  /* ===== PRODUCT COLUMN ===== */
+  .shop-look-products {
+    width: 25vw;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .shop-look .product-card {
+    position: relative;
+    flex: 0 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background: var(--white);
+    overflow: visible;
+    cursor: pointer;
+  }
+
+  .shop-look .product-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .shop-look .product-card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--beige-mid);
+  }
+
+  .shop-look .product-card-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .35s ease, transform .4s ease;
+  }
+
+  .shop-look .product-card-image .primary-image {
+    opacity: 1;
+  }
+
+  .shop-look .product-card-image .secondary-image {
+    opacity: 0;
+  }
+
+  .shop-look .product-card:hover .primary-image {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+
+  .shop-look .product-card:hover .secondary-image {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  .shop-look .card-body {
+    padding: 8px 0 2px;
+    text-align: left;
+  }
+
+  .shop-look .product-name,
+  .shop-look .product-price {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .shop-look .product-name {
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .shop-look .product-price {
+    color: var(--green-dark);
+  }
+
+  .shop-look .product-add {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 20px;
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+
+  .shop-look .product-add:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+
+  /* ===== MAIN LOOK IMAGE ===== */
+  .shop-look-image {
+    position: relative;
+    width: 80vw;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .shop-look-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .shop-look-image h2 {
+    position: absolute;
+    z-index: 1;
+    left: 40px;
+    bottom: 36px;
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ===== DESKTOP ===== */
+  @media (min-width: 769px) {
+
+    .shop-look {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      max-height: 100dvh;
+    }
+
+    .shop-look-products {
+      height: 100%;
+      justify-content: center;
+      gap: clamp(8px, 1.5vh, 16px);
+      padding: clamp(12px, 2vh, 24px) clamp(16px, 2vw, 32px);
+    }
+
+    .shop-look .product-card {
+      width: 100%;
+      flex: 0 1 auto;
+      max-width: 100%;
+    }
+
+    .shop-look .product-card-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+    }
+
+    .shop-look .card-body {
+      padding-top: clamp(5px, 0.8vh, 8px);
+    }
+
+    .shop-look .product-name,
+    .shop-look .product-price {
+      font-size: clamp(11px, 0.9vw, 14px);
+    }
+
+    .shop-look .product-add {
+      width: clamp(26px, 2.3vw, 34px);
+      height: clamp(26px, 2.3vw, 34px);
+    }
+
+    .shop-look-image {
+      height: 100%;
+      min-height: 0;
+    }
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+
+    .shop-look {
+      height: auto;
+      max-height: none;
+      min-height: 0;
+      flex-direction: column;
+      overflow: visible;
+    }
+
+    .shop-look-image {
+      order: 1;
+      width: 100%;
+      height: 55vh;
+      min-height: 0;
+    }
+
+    .shop-look-image h2 {
+      left: 24px;
+      bottom: 24px;
+    }
+
+    .shop-look-products {
+      order: 2;
+      width: 100%;
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 12px;
+      padding: 20px 16px;
+    }
+
+    .shop-look .product-card {
+      width: 100%;
+      max-width: none;
+    }
+
+    .shop-look .product-add {
+      width: 32px;
+      height: 32px;
+      top: 8px;
+      right: 8px;
+    }
+  }
+</style>
+
+<section class="shop-look">
+
+  <!-- PRODUCT CARDS -->
+  <div class="shop-look-products" aria-label="Products in this look">
+
+    <article class="product-card" data-product-id="demo-cleanser">
+      <a class="product-link" href="#picks">
+
+        <div class="product-card-image">
+          <img
+            class="primary-image"
+            src="https://i.pinimg.com/1200x/7a/87/5c/7a875c6166516c813c517a9d8c6b366b.jpg"
+            alt="Zara Coat"
+          />
+
+          <img
+            class="secondary-image"
+            src="https://i.pinimg.com/1200x/ca/a4/82/caa48241e578028ad803a2cbed67c25e.jpg"
+            alt="Zara Coat alternate view"
+          />
+
+          <button
+            type="button"
+            class="product-add"
+            aria-label="Demo product"
+            disabled
+          >+</button>
+        </div>
+
+        <div class="card-body">
+          <div class="product-name">Zara Coat</div>
+          <div class="product-price">R600.00</div>
+        </div>
+
+      </a>
+    </article>
+
+    <article class="product-card" data-product-id="demo-serum">
+      <a class="product-link" href="#picks">
+
+        <div class="product-card-image">
+          <img
+            class="primary-image"
+            src="https://i.pinimg.com/736x/7f/cb/e9/7fcbe9b3b009cc3705657562dee16a3e.jpg"
+            alt="Dior Sandals"
+          />
+
+          <img
+            class="secondary-image"
+            src="https://i.pinimg.com/736x/7d/1c/5c/7d1c5cc99c4d637898b0873073e1cb91.jpg"
+            alt="Dior Sandals alternate view"
+          />
+
+          <button
+            type="button"
+            class="product-add"
+            aria-label="Demo product"
+            disabled
+          >+</button>
+        </div>
+
+        <div class="card-body">
+          <div class="product-name">Dior Sandals</div>
+          <div class="product-price">R450.00</div>
+        </div>
+
+      </a>
+    </article>
+
+  </div>
+
+  <!-- MAIN LOOK IMAGE -->
+  <div class="shop-look-image">
+
+    <img
+      data-edit="promo_image"
+      src="https://images.pexels.com/photos/9861898/pexels-photo-9861898.jpeg"
+      alt="Shop the look"
+    />
+
+    <h2>Shop the look</h2>
+
+  </div>
+
+</section>

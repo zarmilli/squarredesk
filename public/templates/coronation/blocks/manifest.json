@@ -1,0 +1,9 @@
+{
+  "hero": ["default"],
+  "about": ["default"],
+  "stats": ["default"],
+  "services": ["default"],
+  "philosophy": ["default"],
+  "testimonials": ["default"],
+  "contact": ["default"]
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <title data-edit="meta_title">Elco Eco Lodge — Platinum Accommodation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,13 +21,13 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--beige);
+      background: var(--white);
       color: var(--text-dark);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Outfit', sans-serif;
     }
 
     h1, h2, h3, h4, .logo {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Outfit', sans-serif;
     }
 
     /* ===== NAVBAR ===== */
@@ -39,19 +39,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: transparent;
+      background: var(--white);
       transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
     }
     nav.scrolled {
-      background: var(--beige);
+      background: var(--white);
       box-shadow: 0 2px 20px rgba(0,0,0,0.07);
       padding: 14px 48px;
     }
     nav .logo {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-size: 22px;
-      font-weight: 700;
-      color: var(--white);
+      font-weight: 400;
+      color: var(--text-dark);
       letter-spacing: 0.04em;
       transition: color 0.35s;
       text-decoration: none;
@@ -59,10 +59,10 @@
     nav.scrolled .logo { color: var(--text-dark); }
     nav .nav-links { display: flex; gap: 36px; }
     nav .nav-links a {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-size: 14px;
       font-weight: 500;
-      color: rgba(255,255,255,0.88);
+      color: var(--text-dark);
       text-decoration: none;
       letter-spacing: 0.03em;
       transition: color 0.2s;
@@ -133,7 +133,7 @@
       }
       .nav-links a {
         font-size: 22px;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Outfit', sans-serif;
         font-weight: 600;
         color: rgba(255,255,255,0.85) !important;
         letter-spacing: 0.04em;
@@ -161,28 +161,29 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(20, 18, 14, 0.32);
+      background: rgba(20, 18, 14, 0.1);
       z-index: 1;
     }
     .hero-content {
-      position: absolute;
+      position: relative;
       left: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       bottom: 0;
       z-index: 2;
       max-width: 680px;
-      padding: 40px 48px;
       color: var(--white);
-      text-align: left;
     }
     .hero-content h1 {
       font-size: clamp(36px, 6vw, 64px);
-      font-weight: 500;
+      font-weight: 400;
       line-height: 1.15;
       letter-spacing: -0.02em;
       margin-bottom: 20px;
     }
     .hero-content p {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-size: clamp(15px, 2vw, 18px);
       line-height: 1.65;
       color: rgba(255,255,255,0.82);
@@ -192,31 +193,31 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--beige);
-      color: var(--olive);
-      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: #434343;
+      font-family: 'Outfit', sans-serif;
       font-weight: 600;
       font-size: 15px;
       padding: 14px 30px;
-      border-radius: 50px;
+      border-radius: 8px;
       text-decoration: none;
       border: none;
       cursor: pointer;
       transition: background 0.2s, transform 0.15s;
     }
-    .btn-whatsapp:hover { background: #1A202C; color: var(--white); transform: translateY(-2px); }
+    .btn-whatsapp:hover { background: black; color: #434343; transform: translateY(-2px); }
     .btn-whatsapp svg { width: 20px; height: 20px; fill: #fff; }
-    .btn-whatsapp:hover svg { fill: var(--white); }
+    .btn-whatsapp:hover svg { fill: #434343; }
 
     /* ===== ABOUT ===== */
     .about {
-      background: var(--beige);
+      background: var(--white);
       padding: 100px 24px;
       text-align: center;
     }
     .about h2 {
-      font-size: clamp(36px, 6vw, 64px);
-      font-weight: 500;
+      font-size:clamp(28px,3.5vw,42px);
+      font-weight: 300;
       margin-bottom: 24px;
       color: var(--text-dark);
     }
@@ -229,49 +230,103 @@
     }
 
     /* ===== FEATURED ===== */
-    .featured {
-      background: var(--olive);
-      padding: 90px 48px;
-    }
-    .featured-inner {
-      max-width: 1200px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      gap: 60px;
-    }
-    .featured-text { flex: 1; color: var(--white); }
-    .featured-text h2 {
-      font-size: clamp(26px, 3.5vw, 40px);
-      font-weight: 700;
-      margin-bottom: 20px;
-      line-height: 1.25;
-    }
-    .featured-text p {
-      font-size: 16px;
-      line-height: 1.75;
-      color: rgba(255,255,255,0.78);
-    }
-    .featured-images {
-      flex: 1.1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 10px;
-      aspect-ratio: 3/2;
-    }
-    .featured-images img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-    @media (max-width: 768px) {
-      .hero-content { padding: 32px 20px; }
-      .featured { padding: 64px 20px; }
-      .featured-inner { flex-direction: column; gap: 36px; }
-      .featured-images { width: 100%; }
-    }
+.featured{
+  background:var(--white);
+  padding:90px 48px;
+}
+
+.featured-inner{
+  max-width:1400px;
+  margin:0 auto;
+}
+
+.featured-text{
+  width:100%;
+  max-width:750px;
+  margin:0 auto 40px;
+  text-align:center;
+  color:var(--black);
+  margin-bottom:40px;
+}
+
+.featured-text h2{
+  font-size:clamp(28px,3.5vw,42px);
+  font-weight:300;
+  line-height:1.2;
+  letter-spacing:-0.025em;
+  margin:0 0 18px;
+  text-align:center;
+}
+
+.featured-text p{
+  font-size:16px;
+  line-height:1.8;
+  font-weight:400;
+  color:var(--text-mid);
+  margin:0;
+  text-align:center;
+}
+
+/* Feature grid */
+.featured-images{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  width:100%;
+}
+
+.featured-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.featured-card img{
+  width:100%;
+  height:60dvh;
+  min-height:350px;
+  object-fit:cover;
+  display:block;
+  border-radius:0;
+}
+
+.featured-name{
+  font-size:17px;
+  font-weight:400;
+  color:var(--black);
+  text-align:left;
+  padding:16px 12px 0 0;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .featured{
+    padding:64px 20px;
+  }
+
+  .featured-text{
+    margin-bottom:28px;
+  }
+
+  .featured-text h2{
+    font-size:30px;
+  }
+
+  .featured-images{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    row-gap:28px;
+  }
+
+  .featured-card img{
+    height:60dvh;
+    min-height:280px;
+  }
+
+  .featured-name{
+    font-size:16px;
+    padding-top:12px;
+  }
+}
 
     /* ===== PRODUCTS ===== */
     .products {
@@ -302,7 +357,7 @@
       margin-bottom: 14px;
     }
     .product-card .product-name {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-size: 15px;
       font-weight: 600;
       color: var(--text-dark);
@@ -358,7 +413,7 @@
       margin-bottom: 24px;
     }
     .testimonial-name {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-weight: 600;
       font-size: 15px;
       color: var(--olive);
@@ -399,7 +454,7 @@
       padding: 90px 48px;
     }
     .policy h2 {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-size: clamp(36px, 6vw, 64px);
       font-weight: 500;
       text-align: center;
@@ -422,7 +477,7 @@
     }
     .policy-item:last-child { border-bottom: 1px solid #ddd6cc; }
     .policy-num {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: var(--olive-light);
@@ -447,7 +502,7 @@
       padding: 48px 24px 36px;
     }
     footer .footer-logo {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-size: 24px;
       font-weight: 700;
       color: var(--white);
@@ -494,11 +549,11 @@
       class="hero-bg"
       data-edit="hero_background"
       data-edit-role="background"
-      style="background-image:url('https://mir-s3-cdn-cf.behance.net/project_modules/1400/150ebe154930123.634c6cd59bce8.jpg');"
+      style="background-image:url('https://images.pexels.com/photos/16499290/pexels-photo-16499290.jpeg');"
     ></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <h1 data-edit="hero_title">Crafted for the Way You Live</h1>
+      <h1 data-edit="hero_title">Escape to Tranquility</h1>
       <p data-edit="hero_description">Timeless furniture, thoughtfully designed. Explore pieces that bring warmth and character to every corner of your home.</p>
       <a
         href="https://wa.me/1234567890"
@@ -506,7 +561,7 @@
         data-edit="hero_whatsapp_link"
         data-edit-role="href"
       >
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill: #4a5240;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05 2C6.495 2 1.974 6.521 1.974 12.076c0 1.936.537 3.748 1.47 5.297L2 22l4.765-1.423c1.487.874 3.215 1.375 5.056 1.375h.004C17.38 21.952 22 17.43 22 11.876 22 6.32 17.605 2 12.05 2z"/></svg>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill: #434343;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05 2C6.495 2 1.974 6.521 1.974 12.076c0 1.936.537 3.748 1.47 5.297L2 22l4.765-1.423c1.487.874 3.215 1.375 5.056 1.375h.004C17.38 21.952 22 17.43 22 11.876 22 6.32 17.605 2 12.05 2z"/></svg>
         <span data-edit="hero_cta">Make Resevation</span>
       </a>
     </div>
@@ -521,17 +576,52 @@
   <!-- FEATURED -->
   <section id="featured" class="featured">
     <div class="featured-inner">
+
       <div class="featured-text">
-        <h2 data-edit="featured_title">Our Featured Cabins</h2>
-        <p data-edit="featured_description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <h2 data-edit="featured_title">Why choose Elco Lodge</h2>
+        <p data-edit="featured_description">
+          Experience a stay where comfort, nature and thoughtful hospitality come together. Discover what makes Elco Lodge a place worth returning to.
+        </p>
       </div>
+
       <div class="featured-images">
-        <img data-edit="featured_img_1" src="https://cabinfeverescapes.com/wp-content/uploads/2024/05/SouthernPeaks-333-1024x1536.jpg" alt="Featured 1" />
-        <img data-edit="featured_img_2" src="https://images.pexels.com/photos/6758284/pexels-photo-6758284.jpeg" alt="Featured 2" />
-        <img data-edit="featured_img_3" src="https://images.pexels.com/photos/22696776/pexels-photo-22696776.jpeg" alt="Featured 3" />
-        <img data-edit="featured_img_4" src="https://i.pinimg.com/originals/7b/0f/b0/7b0fb0d5daed10ccb1e258d049ca8852.jpg" alt="Featured 4" />
-        <img data-edit="featured_img_5" src="https://images.pexels.com/photos/25685720/pexels-photo-25685720.jpeg" alt="Featured 5" />
-        <img data-edit="featured_img_6" src="https://images.pexels.com/photos/31213891/pexels-photo-31213891.jpeg" alt="Featured 6" />
+
+        <div class="featured-card">
+          <img
+            data-edit="featured_img_1"
+            src="https://images.pexels.com/photos/17568094/pexels-photo-17568094.jpeg"
+            alt="Beautiful lodge accommodation"
+          />
+          <div class="featured-name" data-edit="featured_name_1">Comfortable Accommodation</div>
+        </div>
+
+        <div class="featured-card">
+          <img
+            data-edit="featured_img_2"
+            src="https://images.pexels.com/photos/34552034/pexels-photo-34552034.jpeg"
+            alt="Peaceful natural surroundings"
+          />
+          <div class="featured-name" data-edit="featured_name_2">Peaceful Surroundings</div>
+        </div>
+
+        <div class="featured-card">
+          <img
+            data-edit="featured_img_3"
+            src="https://images.pexels.com/photos/2227831/pexels-photo-2227831.jpeg"
+            alt="Lodge hospitality"
+          />
+          <div class="featured-name" data-edit="featured_name_3">Thoughtful Hospitality</div>
+        </div>
+
+        <div class="featured-card">
+          <img
+            data-edit="featured_img_4"
+            src="https://images.pexels.com/photos/189296/pexels-photo-189296.jpeg"
+            alt="Nature and outdoor experiences"
+          />
+          <div class="featured-name" data-edit="featured_name_4">Memorable Experiences</div>
+        </div>
+
       </div>
     </div>
   </section>

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title data-edit="meta_title">Shop The Collection - ELHNON ODNUFMON</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" data-edit="seo_description" content="Meticulously crafted skincare solutions for your skin's health and beauty." />
+  <link rel="icon" id="favicon" href="" />
+  <meta property="og:title"       id="og-title"       content="Shop The Collection - ELHNON ODNUFMON" />
+  <meta property="og:description" id="og-description" content="Meticulously crafted skincare solutions for your skin's health and beauty." />
+  <meta property="og:image"       id="og-image"       content="" />
+  <meta property="og:type"        content="website" />
+
+  <!-- SEO editable anchors (hidden) -->
+  <span data-edit="seo_favicon"    style="display:none"></span>
+  <span data-edit="og_title"       style="display:none"></span>
+  <span data-edit="og_description" style="display:none"></span>
+  <span data-edit="og_image"       style="display:none"></span>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --beige:        #f5ede0;
+      --beige-mid:    #ede0ce;
+      --beige-deep:   #d9c4a8;
+      --green:        #e4667f;
+      --green-mid:    #9db894;
+      --green-dark:   #311e20;
+      --green-pale:   #e8f0e5;
+      --bg:           #faf7f2;
+      --bg-mid:       #f0e9dc;
+      --text-dark:    #2a2218;
+      --text-mid:     #6b5f4f;
+      --white:        #ffffff;
+      --black:        #0f0e0b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    }
+    nav.scrolled {
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      border-bottom: 1px solid var(--green-dark);
+      padding: 14px 48px;
+    }
+    nav .logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      position: relative;
+      z-index: 1001;
+      transition: color 0.35s;
+    }
+    nav.scrolled .logo { color: var(--green-dark); }
+    nav .nav-links { display: flex; gap: 32px; }
+    nav .nav-links a {
+      font-size: 18px;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--green-dark); }
+    nav.scrolled .nav-links a { color: var(--green-dark); }
+    nav.scrolled .nav-links a:hover { color: var(--green); }
+    .nav-account { display: flex; align-items: center; gap: 12px; min-width: 150px; color: var(--green-dark); }
+    .nav-account button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; color: var(--green-dark); }
+    .nav-login { padding: 8px 14px; border: 1px solid var(--green-dark) !important; border-radius: 4px; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green-dark) !important; transition: background 0.2s, color 0.2s; }
+    .nav-greeting { font-size: 13px; font-weight: 500; }
+    .nav-cart { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+    .nav-cart svg { width: 19px; height: 19px; }
+    .nav-cart-count { position: absolute; top: -3px; right: -4px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: var(--green); color: var(--white); font-size: 10px; line-height: 15px; text-align: center; }
+    nav.scrolled .nav-account { color: var(--green-dark); }
+    .orders-fab { position: fixed; right: 24px; bottom: 24px; z-index: 1050; display: inline-flex; align-items: center; gap: 9px; padding: 13px 17px; border-radius: 999px; background: var(--green-dark); color: var(--white); box-shadow: 0 12px 30px rgba(49, 30, 32, 0.2); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
+    .orders-fab:hover { background: var(--green); }
+    .orders-fab svg { width: 17px; height: 17px; }
+    .login-modal { display: none; position: fixed; inset: 0; z-index: 1200; align-items: center; justify-content: center; padding: 24px; background: rgba(15, 14, 11, 0.55); }
+    .login-modal.open { display: flex; }
+    .login-panel { position: relative; width: min(100%, 380px); padding: 32px; background: var(--white); border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+    .login-panel h2 { margin-bottom: 20px; color: var(--green-dark); }
+    .login-panel label { display: block; margin: 12px 0 6px; font-size: 12px; }
+    .login-panel input { width: 100%; padding: 11px; border: 1px solid var(--beige-deep); border-radius: 4px; font: inherit; }
+    .login-submit { width: 100%; margin-top: 20px; padding: 12px; border: 0; border-radius: 4px; background: var(--green-dark); color: var(--white); cursor: pointer; }
+    .login-close { position: absolute; top: 12px; right: 14px; border: 0; background: none; color: var(--text-mid); font-size: 24px; cursor: pointer; }
+    .login-error { min-height: 18px; margin-top: 10px; color: #a23b3b; font-size: 12px; }
+
+    /* Burger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 36px; height: 36px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      position: relative;
+      z-index: 1001;
+    }
+    .burger span {
+      display: block;
+      width: 100%; height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 700px) {
+      .news-banner { padding: 9px 16px; font-size: 11px; }
+      nav { padding: 16px 20px; top: 0; }
+      nav.scrolled { padding: 12px 20px; top: 0; }
+      .nav-account { min-width: auto; }
+      nav .logo { margin-left: 12px; margin-right: auto; }
+      .burger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 100vh;
+        background: var(--beige);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        transform: translateY(-100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+      }
+      .nav-links.open { transform: translateY(0); pointer-events: all; }
+      .nav-links a {
+        font-size: 22px !important;
+        font-weight: 600 !important;
+        color: var(--text-dark) !important;
+      }
+      .nav-links a:hover { color: var(--green-dark) !important; }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-dark);
+      color: #6a0610;
+      text-align: center;
+      padding: 48px 24px 36px;
+    }
+    footer .footer-logo {
+      font-size: 11vw;
+      font-weight: 700;
+      line-height: 0.8;
+      background: linear-gradient(to bottom, var(--green) 20%, var(--green-dark) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-top: 24px;
+      overflow-wrap: anywhere;
+    }
+    footer .footer-copy {
+      font-size: 13px;
+      margin-bottom: 14px;
+      color: rgba(255,255,255,0.4);
+    }
+    footer .footer-squarre {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+    footer .footer-squarre a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    footer .footer-squarre a:hover { color: var(--white); }
+
+    .products-section {
+      padding: 120px 24px 80px;
+      background: var(--white);
+    }
+    .products-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .product-card {
+      position: relative;
+      background: var(--white);
+      border-radius: 4px;
+      overflow: visible;
+      cursor: pointer;
+    }
+    .product-card .product-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    .product-card-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--beige-mid);
+    }
+    .product-card-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity .35s ease, transform .4s ease;
+    }
+    .product-card-image .primary-image { opacity: 1; }
+    .product-card-image .secondary-image { opacity: 0; }
+    .product-card:hover .primary-image {
+      opacity: 0;
+      transform: scale(1.03);
+    }
+    .product-card:hover .secondary-image {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+    .product-card .card-body {
+      padding: 12px 0 6px;
+      text-align: left;
+    }
+    .product-card .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .product-card .product-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+    .product-add {
+      position: absolute;
+      z-index: 5;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--text-dark);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .product-add:hover {
+      transform: translateY(-2px);
+      background: var(--green-dark);
+      color: var(--white);
+    }
+    .product-add:active { transform: scale(0.94); }
+    .product-skeleton {
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--beige-mid, #f0ece6);
+      animation: skeleton-pulse 1.4s ease-in-out infinite;
+    }
+    .product-skeleton .skel-image {
+      width: 100%;
+      height: 100%;
+      background: #e0d9d0;
+    }
+    .products-empty {
+      grid-column: 1 / -1;
+      padding: 60px 24px;
+      text-align: center;
+      color: var(--text-dark, #333);
+      opacity: 0.5;
+      font-size: 14px;
+    }
+    @keyframes skeleton-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    @media (max-width: 768px) {
+      .products-section { padding: 100px 20px 60px; }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .product-add {
+        width: 32px;
+        height: 32px;
+        top: 8px;
+        right: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-account">
+      <button class="nav-login" id="login-button" data-auth="logged-out" type="button">Login</button>
+      <span class="nav-greeting" data-auth="logged-in">Hi, <span data-customer="name"></span></span>
+      <button class="nav-cart" data-auth="logged-in" type="button" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 8H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
+        <span class="nav-cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+    <a href="/index.html" class="logo" data-edit="site_name">braided</a>
+    <button class="burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/products.html" data-edit="nav_catalog">Shop All</a>
+    </div>
+  </nav>
+
+  <a href="/orders.html" class="orders-fab" data-auth="logged-in" aria-label="View my orders" style="display: none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
+      <path d="M9 8h6M9 12h6" />
+    </svg>
+    <span>My orders</span>
+  </a>
+
+  <div class="login-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form class="login-panel" id="login-form">
+      <button class="login-close" id="login-close" type="button" aria-label="Close login">&times;</button>
+      <h2 id="login-title">Sign in</h2>
+      <div class="register-fields" id="register-fields" hidden>
+        <label for="register-first-name">First name</label><input id="register-first-name" name="first_name" type="text" autocomplete="given-name" />
+        <label for="register-last-name">Last name</label><input id="register-last-name" name="last_name" type="text" autocomplete="family-name" />
+      </div>
+      <label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="email" required />
+      <label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required />
+      <p class="login-error" id="login-error" role="alert"></p>
+      <button class="login-submit" id="login-submit" type="submit">Login</button>
+      <button class="login-switch" id="login-switch" type="button">Create an account</button>
+    </form>
+  </div>
+
+  <section id="products" class="products-section">
+    <div class="products-inner">
+      <div class="products-grid" id="products-grid">
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+        <div class="product-skeleton"><div class="skel-image"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-copy">© <span data-edit="copyright_year">2026</span> <span data-edit="site_name">Elhnon Odnufmon</span>. All rights reserved.</p>
+    <p class="footer-squarre">Want your own site? <a href="https://squarre.vercel.app" target="_blank">This site was made using Squarre</a></p>
+    <div class="footer-logo" data-edit="site_name">braided</div>
+  </footer>
+
+  <script>
+  (async () => {
+    const SITE_ID = "{{SQUARRE_SITE_ID}}";
+    const SUPABASE_URL = "https://suwiamrsjmbvhceqxchp.supabase.co";
+    const ANON_KEY = "{{SQUARRE_ANON_KEY}}";
+    const isTemplatePreview = !SITE_ID || SITE_ID === "{{SQUARRE_SITE_ID}}";
+    const demoProducts = [
+    { id: "demo-cleanser", name: "10 inch red", price: 1189, cover_image: "https://i.pinimg.com/736x/cb/d6/ed/cbd6edb6605a25c1cce9e9fea69af9e6.jpg" },
+    { id: "demo-serum", name: "10 inch tupe", price: 1329, cover_image: "https://i.pinimg.com/736x/00/d6/96/00d696837e1cb413a707f6a75c70f35f.jpg" },
+    { id: "demo-moisturizer", name: "10 inch brown", price: 1549, cover_image: "https://i.pinimg.com/736x/88/f3/c3/88f3c3da60de42c43a8247befb5574e0.jpg" },
+    { id: "demo-sunscreen", name: "10 inch blonde", price: 1279, cover_image: "https://i.pinimg.com/736x/2b/10/ae/2b10aee21e196371e9b96dabd7048657.jpg" },
+  ];
+    const grid = document.getElementById("products-grid");
+    if (!grid) return;
+
+    let products = isTemplatePreview ? demoProducts : [];
+    if (!isTemplatePreview) {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/products` +
+          `?site_id=eq.${SITE_ID}` +
+          `&is_active=eq.true` +
+          `&order=sort_order.asc,created_at.asc`,
+          {
+            headers: {
+              apikey: ANON_KEY,
+              Authorization: `Bearer ${ANON_KEY}`,
+            },
+          }
+        );
+        if (res.ok) products = await res.json();
+      } catch (err) {
+        console.error("Failed to fetch products:", err);
+      }
+    }
+
+    grid.innerHTML = "";
+
+    if (!products.length) {
+      grid.innerHTML = `
+        <div class="products-empty">
+          <p>No products available yet.</p>
+        </div>`;
+      return;
+    }
+
+    function formatPrice(price) {
+      return "R" + parseFloat(price || 0).toFixed(2);
+    }
+
+    function img(src, fallback) {
+      return (src && src.trim()) ? src : (fallback || "");
+    }
+
+    function handleAddToCart(btn, product) {
+      window.dispatchEvent(
+        new CustomEvent("product:add-to-cart", { detail: product })
+      );
+      const original = btn.textContent;
+      btn.textContent = "✓";
+      btn.setAttribute("aria-label", "Added to cart");
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.setAttribute("aria-label", "Add product to cart");
+      }, 900);
+    }
+
+    products.forEach((product) => {
+      const primarySrc = img(product.cover_image);
+      const secondarySrc = img(product.secondary_image, product.cover_image);
+      const isDemo = product.id.startsWith("demo-");
+      const productHref = isDemo ? "#products" : `/product.html?id=${product.id}`;
+      const card = document.createElement("div");
+      card.className = "product-card";
+      card.setAttribute("data-product-id", product.id);
+      card.innerHTML = `
+        <a class="product-link" href="${productHref}">
+          <div class="product-card-image">
+            <img class="primary-image" src="${primarySrc}" alt="${product.name}" onerror="this.style.display='none'" />
+            <img class="secondary-image" src="${secondarySrc}" alt="${product.name} alternate view" onerror="this.style.display='none'" />
+            <button type="button" class="product-add" aria-label="${isDemo ? "Demo product" : "Add product to cart"}" ${isDemo ? "disabled" : ""}>+</button>
+          </div>
+          <div class="card-body">
+            <div class="product-name">${product.name}</div>
+            <div class="product-price">${formatPrice(product.price)}</div>
+          </div>
+        </a>`;
+
+      const btn = card.querySelector(".product-add");
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isDemo) return;
+        handleAddToCart(btn, {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: primarySrc,
+        });
+      });
+      grid.appendChild(card);
+    });
+  })();
+  </script>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Burger menu
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+  </script>
+  <script>
+    (async () => {
+      const SITE_ID = "{{SQUARRE_SITE_ID}}";
+      const SUPABASE_URL = "https://suwiamrsjmbvhceqxchp.supabase.co";
+      const ANON_KEY = "{{SQUARRE_ANON_KEY}}";
+      if (!SITE_ID || SITE_ID === "{{SQUARRE_SITE_ID}}") return;
+
+      // ── Device ────────────────────────────────────────────────────
+      const ua = navigator.userAgent;
+      const device =
+        /Mobi|Android/i.test(ua) && !/Tablet|iPad/i.test(ua) ? "mobile"
+        : /Tablet|iPad/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? "tablet"
+        : /Win|Mac|Linux|CrOS/i.test(navigator.platform) ? "desktop"
+        : "unknown";
+
+      let hash = localStorage.getItem("visitor_hash");
+      if (!hash) {
+        hash = crypto.randomUUID();
+        localStorage.setItem("visitor_hash", hash);
+      }
+
+      let city = null, province = null, country = null;
+      try {
+        const geoRes = await fetch("https://ipapi.co/json/");
+        if (geoRes.ok) {
+          const geo = await geoRes.json();
+          city = geo.city ?? null;
+          province = geo.region ?? null;
+          country = geo.country_name ?? null;
+        }
+      } catch {}
+
+      let visitId = null;
+      const startTime = Date.now();
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/track-visit`, {
+          method: "POST",
+          headers: { apikey: ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "visit",
+            site_id: SITE_ID,
+            visitor_hash: hash,
+            device,
+            city,
+            province,
+            country,
+          }),
+        });
+        if (!res.ok) throw new Error(`Visit tracking failed: ${res.status}`);
+        const visit = await res.json();
+        visitId = visit.id ?? null;
+      } catch {}
+
+      const updateVisit = (updates) => {
+        if (!visitId) return;
+        fetch(`${SUPABASE_URL}/functions/v1/track-visit`, {
+          method: "POST",
+          headers: { apikey: ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "update", visit_id: visitId, ...updates }),
+          keepalive: true,
+        }).catch(() => {});
+      };
+
+      let engaged = false;
+
+      const markEngaged = () => {
+        if (engaged || !visitId) return;
+        engaged = true;
+        updateVisit({ engaged: true });
+      };
+
+      window.addEventListener("scroll", () => {
+        const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+        if (pct > 0.3) markEngaged();
+      }, { passive: true });
+
+      document.addEventListener("click", markEngaged, { once: true });
+
+      let durationSent = false;
+
+      const sendDuration = () => {
+        if (durationSent || !visitId) return;
+        durationSent = true;
+
+        const duration = Math.round((Date.now() - startTime) / 1000);
+        if (duration < 1) return;
+
+        updateVisit({ duration_seconds: duration });
+      };
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") sendDuration();
+      });
+      window.addEventListener("pagehide", sendDuration);
+
+    })();
+    </script>
+    <script>
+      const SITE_ID = "{{SQUARRE_SITE_ID}}";
+      const SUPABASE_URL = "https://suwiamrsjmbvhceqxchp.supabase.co";
+      const ANON_KEY = "{{SQUARRE_ANON_KEY}}";
+      const FUNCTIONS_URL = `${SUPABASE_URL}/functions/v1`;
+
+      // ── Session management ──────────────────────────────────────────
+      const session = {
+        get() {
+          const raw = localStorage.getItem(`session_${SITE_ID}`);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          if (new Date(data.expires_at) < new Date()) {
+            localStorage.removeItem(`session_${SITE_ID}`);
+            return null;
+          }
+          return data;
+        },
+        set(data) {
+          localStorage.setItem(`session_${SITE_ID}`, JSON.stringify(data));
+        },
+        clear() {
+          localStorage.removeItem(`session_${SITE_ID}`);
+        },
+      };
+
+      // ── Auth ────────────────────────────────────────────────────────
+      async function register(email, password, firstName, lastName) {
+        const res = await fetch(`${FUNCTIONS_URL}/customer-register`, {
+          method: "POST",
+          headers: {
+            apikey: ANON_KEY,
+            Authorization: `Bearer ${ANON_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            site_id: SITE_ID,
+            email,
+            password,
+            first_name: firstName,
+            last_name: lastName,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        session.set({ token: data.token, customer: data.customer, expires_at: data.expires_at });
+        return data.customer;
+      }
+
+      async function login(email, password) {
+        const res = await fetch(`${FUNCTIONS_URL}/customer-login`, {
+          method: "POST",
+          headers: {
+            apikey: ANON_KEY,
+            Authorization: `Bearer ${ANON_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ site_id: SITE_ID, email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        session.set({ token: data.token, customer: data.customer, expires_at: data.expires_at });
+        return data.customer;
+      }
+
+      function logout() {
+        session.clear();
+        updateAuthUI();
+      }
+
+      // ── Cart ────────────────────────────────────────────────────────
+      async function addToCart(productId, quantity = 1) {
+        const s = session.get();
+        if (!s) { showLoginModal(); return; }
+
+        await fetch(`${SUPABASE_URL}/rest/v1/cart_items`, {
+          method: "POST",
+          headers: {
+            apikey: ANON_KEY,
+            Authorization: `Bearer ${ANON_KEY}`,
+            "Content-Type": "application/json",
+            Prefer: "resolution=merge-duplicates",
+          },
+          body: JSON.stringify({
+            site_id: SITE_ID,
+            customer_id: s.customer.id,
+            product_id: productId,
+            quantity,
+          }),
+        });
+
+        updateCartCount();
+      }
+
+      async function getCart() {
+        const s = session.get();
+        if (!s) return [];
+
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/cart_items?select=*,products(*)&customer_id=eq.${s.customer.id}&site_id=eq.${SITE_ID}`,
+          {
+            headers: {
+              apikey: ANON_KEY,
+              Authorization: `Bearer ${ANON_KEY}`,
+            },
+          }
+        );
+        return res.json();
+      }
+
+      async function removeFromCart(cartItemId) {
+        await fetch(`${SUPABASE_URL}/rest/v1/cart_items?id=eq.${cartItemId}`, {
+          method: "DELETE",
+          headers: {
+            apikey: ANON_KEY,
+            Authorization: `Bearer ${ANON_KEY}`,
+          },
+        });
+        renderCart();
+      }
+
+      async function updateCartCount() {
+        const cart = await getCart();
+        const countEl = document.getElementById("cart-count");
+        if (countEl) {
+          countEl.textContent = cart.reduce((total, item) => total + Number(item.quantity || 0), 0);
+        }
+      }
+
+      // ── Checkout ────────────────────────────────────────────────────
+      async function checkout(shippingAddress) {
+        const s = session.get();
+        if (!s) { showLoginModal(); return; }
+
+        const res = await fetch(`${FUNCTIONS_URL}/customer-checkout`, {
+          method: "POST",
+          headers: {
+            apikey: ANON_KEY,
+            Authorization: `Bearer ${ANON_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            site_id: SITE_ID,
+            session_token: s.token,
+            shipping_address: shippingAddress,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        // Redirect to PayFast
+        window.location.href = data.paymentUrl;
+      }
+
+      // ── UI helpers ──────────────────────────────────────────────────
+      function updateAuthUI() {
+        const s = session.get();
+        const loggedInEls = document.querySelectorAll("[data-auth='logged-in']");
+        const loggedOutEls = document.querySelectorAll("[data-auth='logged-out']");
+        const nameEls = document.querySelectorAll("[data-customer='name']");
+
+        loggedInEls.forEach(el => el.style.display = s ? "" : "none");
+        loggedOutEls.forEach(el => el.style.display = s ? "none" : "");
+        nameEls.forEach(el => el.textContent = s ? s.customer.first_name : "");
+      }
+
+      function showLoginModal() {
+        const modal = document.getElementById("login-modal");
+        if (modal) modal.style.display = "flex";
+      }
+
+      // ── Init ────────────────────────────────────────────────────────
+      document.addEventListener("DOMContentLoaded", () => {
+        const loginModal = document.getElementById("login-modal");
+        const loginForm = document.getElementById("login-form");
+        const loginButton = document.getElementById("login-button");
+        const loginClose = document.getElementById("login-close");
+        const loginError = document.getElementById("login-error");
+        const loginTitle = document.getElementById("login-title");
+        const loginSubmit = document.getElementById("login-submit");
+        const loginSwitch = document.getElementById("login-switch");
+        const registerFields = document.getElementById("register-fields");
+        let registerMode = false;
+
+        loginButton?.addEventListener("click", showLoginModal);
+        loginClose?.addEventListener("click", () => {
+          if (loginModal) loginModal.style.display = "none";
+        });
+        loginModal?.addEventListener("click", (event) => {
+          if (event.target === loginModal) loginModal.style.display = "none";
+        });
+        loginSwitch?.addEventListener("click", () => {
+          registerMode = !registerMode;
+          registerFields.hidden = !registerMode;
+          registerFields.querySelectorAll("input").forEach(input => {
+            input.required = registerMode;
+          });
+          loginTitle.textContent = registerMode ? "Create account" : "Sign in";
+          loginSubmit.textContent = registerMode ? "Create account" : "Login";
+          loginSwitch.textContent = registerMode ? "Already have an account? Sign in" : "Create an account";
+          loginForm.querySelector("#login-password").autocomplete = registerMode ? "new-password" : "current-password";
+          loginError.textContent = "";
+        });
+        loginForm?.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          loginError.textContent = "";
+          const formData = new FormData(loginForm);
+          try {
+            if (registerMode) {
+              await register(
+                formData.get("email"),
+                formData.get("password"),
+                formData.get("first_name"),
+                formData.get("last_name")
+              );
+            } else {
+              await login(formData.get("email"), formData.get("password"));
+            }
+            loginForm.reset();
+            registerMode = false;
+            registerFields.hidden = true;
+            registerFields.querySelectorAll("input").forEach(input => { input.required = false; });
+            loginModal.style.display = "none";
+            updateAuthUI();
+            updateCartCount();
+          } catch (error) {
+            loginError.textContent = error.message || "Unable to sign in";
+          }
+        });
+        window.addEventListener("product:add-to-cart", (event) => {
+          const product = event.detail;
+          if (product?.id) addToCart(product.id);
+        });
+        updateAuthUI();
+        updateCartCount();
+      });
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<style>
+    .testimonials-section{position:relative;width:100%;min-height:750px;height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#222}
+    .testimonials-background{position:absolute;inset:-100% 0;z-index:0;will-change:transform}
+    .testimonials-background img{width:100%;height:100%;display:block;object-fit:cover}
+    .testimonials-section::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3);z-index:1}
+    .testimonials-card{position:relative;z-index:2;width:84%;max-width:1250px;min-height:480px;background:#fff;color:#202020;padding:65px 7%;display:flex;flex-direction:column;justify-content:space-between}
+    .testimonial-heading h2{margin:0;font-size:clamp(32px,4vw,52px);font-weight:300;letter-spacing:-1.5px}
+    .testimonial-content{display:grid;grid-template-columns:1.5fr 1fr;gap:10%;align-items:end;margin-top:90px}
+    .testimonial-quote{position:relative}
+    .testimonial-mark{display:block;font-family:Georgia,serif;font-size:65px;line-height:.7;color:#999}
+    .testimonial-quote p{max-width:650px;margin:20px 0 0;font-size:clamp(18px,2vw,24px);font-weight:300;line-height:1.7;color:#444}
+    .testimonial-author{padding-bottom:5px}
+    .testimonial-name{margin:0 0 10px;font-size:17px;font-weight:500}
+    .testimonial-name span{font-weight:300;color:#666}
+    .testimonial-company{margin:0;font-size:14px;font-weight:300;color:#888;letter-spacing:.4px}
+
+    @media(max-width:768px){
+    .testimonials-section{height:auto;min-height:850px;padding:70px 0}
+    .testimonials-background{inset:-50% 0}
+    .testimonials-card{width:calc(100% - 40px);min-height:650px;padding:42px 28px}
+    .testimonial-heading h2{font-size:36px;letter-spacing:-1px}
+    .testimonial-content{grid-template-columns:1fr;gap:45px;margin-top:65px}
+    .testimonial-quote p{font-size:19px;line-height:1.7}
+    .testimonial-name{font-size:16px}
+    }
+</style>
+
+<section class="testimonials-section">
+<div class="testimonials-background">
+    <img src="background2.png" alt="Financial district" data-edit="testimonials_background">
+</div>
+
+<div class="testimonials-card">
+    <div class="testimonial-heading">
+    <h2 data-edit="testimonials_title">Trusted by industry leaders</h2>
+    </div>
+
+    <div class="testimonial-content">
+    <div class="testimonial-quote">
+        <span class="testimonial-mark">“</span>
+        <p data-edit="testimonial_quote">The level of insight, precision and personal attention has been invaluable to our financial journey. Their ability to understand our objectives and translate them into a clear strategy has made all the difference.</p>
+    </div>
+
+    <div class="testimonial-author">
+        <p class="testimonial-name" data-edit="testimonial_name">Alexandra Morgan<span>, Founding Director</span></p>
+        <p class="testimonial-company" data-edit="testimonial_company">Morgan Capital Group</p>
+    </div>
+    </div>
+</div>
+</section>

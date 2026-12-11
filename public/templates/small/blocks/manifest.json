@@ -1,0 +1,7 @@
+{
+  "hero": ["default", "minimal"],
+  "products": ["default", "bold"],
+  "policy": ["default"],
+  "promo": ["default", "alt", "reverse"],
+  "testimonials": ["default"]
+}

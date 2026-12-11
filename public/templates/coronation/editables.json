@@ -1,0 +1,220 @@
+{
+  "seo": {
+    "meta_title": { 
+      "type": "text", 
+      "label": "Page title" 
+    },
+
+    "seo_description": {
+      "type": "longtext",
+      "label": "SEO Description"
+    },
+
+    "seo_favicon": {
+      "type": "image",
+      "label": "Favicon"
+    },
+
+    "og_title": {
+      "type": "text",
+      "label": "OG Title"
+    },
+
+    "og_description": {
+      "type": "longtext",
+      "label": "OG Description"
+    },
+
+    "og_image": {
+      "type": "image",
+      "label": "OG Image"
+    }
+  },
+
+  "editor": {
+    "nav_logo": {
+      "type": "text",
+      "label": "Navigation logo"
+    },
+    "nav_link_1": {
+      "type": "text",
+      "label": "Navigation link 1"
+    },
+    "nav_link_2": {
+      "type": "text",
+      "label": "Navigation link 2"
+    },
+    "nav_link_3": {
+      "type": "text",
+      "label": "Navigation link 3"
+    },
+    "nav_cta": {
+      "type": "text",
+      "label": "Navigation button"
+    },
+
+    "hero_title": {
+      "type": "text",
+      "label": "Hero title"
+    },
+    "hero_description": {
+      "type": "longtext",
+      "label": "Hero description"
+    },
+    "hero_cta": {
+      "type": "text",
+      "label": "Hero button"
+    },
+
+    "about_title": {
+      "type": "text",
+      "label": "About title"
+    },
+    "about_description": {
+      "type": "longtext",
+      "label": "About description"
+    },
+    "about_image": {
+      "type": "image",
+      "label": "About image"
+    },
+    "about_paragraph_1": {
+      "type": "longtext",
+      "label": "About paragraph 1"
+    },
+    "about_paragraph_2": {
+      "type": "longtext",
+      "label": "About paragraph 2"
+    },
+    "about_paragraph_3": {
+      "type": "longtext",
+      "label": "About paragraph 3"
+    },
+
+    "stats_number": {
+      "type": "text",
+      "label": "Stats number"
+    },
+    "stats_label": {
+      "type": "text",
+      "label": "Stats label"
+    },
+    "stats_description": {
+      "type": "longtext",
+      "label": "Stats description"
+    },
+    "stats_image_1": {
+      "type": "image",
+      "label": "Stats image 1"
+    },
+    "stats_image_2": {
+      "type": "image",
+      "label": "Stats image 2"
+    },
+
+    "services_title": {
+      "type": "text",
+      "label": "Services title"
+    },
+    "services_description": {
+      "type": "longtext",
+      "label": "Services description"
+    },
+    "service_image_1": {
+      "type": "image",
+      "label": "Service image 1"
+    },
+    "service_title_1": {
+      "type": "text",
+      "label": "Service title 1"
+    },
+    "service_description_1": {
+      "type": "longtext",
+      "label": "Service description 1"
+    },
+    "service_image_2": {
+      "type": "image",
+      "label": "Service image 2"
+    },
+    "service_title_2": {
+      "type": "text",
+      "label": "Service title 2"
+    },
+    "service_description_2": {
+      "type": "longtext",
+      "label": "Service description 2"
+    },
+    "service_image_3": {
+      "type": "image",
+      "label": "Service image 3"
+    },
+    "service_title_3": {
+      "type": "text",
+      "label": "Service title 3"
+    },
+    "service_description_3": {
+      "type": "longtext",
+      "label": "Service description 3"
+    },
+
+    "philosophy_title": {
+      "type": "text",
+      "label": "Philosophy title"
+    },
+    "philosophy_paragraph_1": {
+      "type": "longtext",
+      "label": "Philosophy paragraph 1"
+    },
+    "philosophy_paragraph_2": {
+      "type": "longtext",
+      "label": "Philosophy paragraph 2"
+    },
+
+    "testimonials_background": {
+      "type": "image",
+      "label": "Testimonials background"
+    },
+    "testimonials_title": {
+      "type": "text",
+      "label": "Testimonials title"
+    },
+    "testimonial_quote": {
+      "type": "longtext",
+      "label": "Testimonial quote"
+    },
+    "testimonial_name": {
+      "type": "text",
+      "label": "Testimonial name"
+    },
+    "testimonial_company": {
+      "type": "text",
+      "label": "Testimonial company"
+    },
+
+    "contact_title": {
+      "type": "text",
+      "label": "Contact title"
+    },
+    "contact_subtitle": {
+      "type": "text",
+      "label": "Contact subtitle"
+    },
+    "contact_cta": {
+      "type": "text",
+      "label": "Contact button"
+    },
+
+    "footer_company": {
+      "type": "text",
+      "label": "Footer company"
+    },
+    "footer_year": {
+      "type": "text",
+      "label": "Footer year"
+    },
+    "footer_copyright_company": {
+      "type": "text",
+      "label": "Copyright company"
+    }
+  }
+}

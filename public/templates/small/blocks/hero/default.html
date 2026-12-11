@@ -1,0 +1,297 @@
+
+<style>
+
+/* ===== HERO ===== */
+.hero{
+  width:100%;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  padding:0;
+  overflow:hidden;
+}
+
+/* ===== HERO IMAGE ===== */
+.hero-image{
+  position:relative;
+  width:100%;
+  height:60dvh;
+  min-height:400px;
+  overflow:hidden;
+  border-radius:0 0 24px 24px;
+  z-index:1;
+  background:#f5f5f5;
+}
+
+.hero-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.08);
+  z-index:1;
+  pointer-events:none;
+}
+
+.hero-image img{
+  width:100%;
+  height:130%;
+  object-fit:cover;
+  display:block;
+  position:absolute;
+  top:-15%;
+  left:0;
+  will-change:transform;
+}
+
+.hero-image .hero-image-mobile{
+  display:none;
+}
+
+/* ===== HERO CONTENT ===== */
+.hero-text{
+  position:relative;
+  z-index:2;
+  width:100%;
+  display:flex;
+  flex-direction:row;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:40px;
+  padding:64px 6%;
+  background:#fff;
+  pointer-events:none;
+}
+
+/* Heading and description */
+.hero-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  max-width:750px;
+}
+
+.hero-text h1{
+  font-size:clamp(36px,4.5vw,68px);
+  font-weight:300;
+  line-height:1.08;
+  letter-spacing:-0.045em;
+  color:#171717;
+  margin:0 0 20px;
+  max-width:750px;
+}
+
+.hero-text p{
+  font-size:clamp(15px,1.2vw,18px);
+  font-weight:300;
+  line-height:1.8;
+  color:#666;
+  max-width:580px;
+  margin:0;
+}
+
+/* ===== CTA ===== */
+.hero-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  padding:17px 36px;
+  background:#171717;
+  color:#fff;
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:0.12em;
+  border:1px solid #171717;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:50px;
+  transition:background 0.3s ease,color 0.3s ease,transform 0.3s ease;
+  pointer-events:auto;
+}
+
+.hero-cta:hover{
+  background:transparent;
+  color:#171717;
+  transform:translateY(-2px);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+
+  .hero-image{
+    height:60dvh;
+    min-height:350px;
+    border-radius:0 0 18px 18px;
+  }
+
+  .hero-image .hero-image-desktop{
+    display:none;
+  }
+
+  .hero-image .hero-image-mobile{
+    display:block;
+  }
+
+  .hero-text{
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:28px;
+    padding:40px 24px 56px;
+  }
+
+  .hero-content{
+    width:100%;
+    max-width:100%;
+  }
+
+  .hero-text h1{
+    font-size:clamp(36px,9vw,56px);
+    max-width:100%;
+    line-height:1.08;
+    margin-bottom:16px;
+  }
+
+  .hero-text p{
+    font-size:15px;
+    max-width:100%;
+    line-height:1.75;
+  }
+
+  .hero-cta{
+    padding:16px 30px;
+  }
+}
+
+/* ===== SMALL MOBILE ===== */
+@media(max-width:380px){
+
+  .hero-text{
+    padding-left:20px;
+    padding-right:20px;
+  }
+
+  .hero-text h1{
+    font-size:36px;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media(prefers-reduced-motion:reduce){
+
+  .hero-image img{
+    transform:none!important;
+  }
+
+  .hero-cta{
+    transition:none;
+  }
+}
+
+</style>
+
+
+<!-- HERO -->
+<section id="hero" class="hero">
+
+  <!-- IMAGE ROW -->
+  <div class="hero-image">
+
+    <img
+      class="hero-image-desktop"
+      data-edit="hero_image"
+      src="https://i.pinimg.com/1200x/c8/ea/a5/c8eaa58e374cbbcbdf022018813e4e90.jpg"
+      alt="Hero"
+    />
+
+    <img
+      class="hero-image-mobile"
+      data-edit="hero_image_mobile"
+      src="https://i.pinimg.com/736x/e2/09/e3/e209e3c6b894ee89fdabf486eda018b7.jpg"
+      alt="Hero"
+    />
+
+  </div>
+
+  <!-- CONTENT ROW -->
+  <div class="hero-text">
+
+    <div class="hero-content">
+
+      <h1 data-edit="hero_title">ELEVATE YOUR LOOK</h1>
+
+      <p data-edit="hero_description">
+        Indulge in a world of fashion where quality and style converge. Explore our diverse collection that caters to your individuality and lets your personality shine.
+      </p>
+
+    </div>
+
+    <a
+      href="#picks"
+      class="hero-cta"
+      data-edit="hero_cta_link"
+      data-edit-role="href"
+    >
+      <span data-edit="hero_cta">Explore Collection</span>
+    </a>
+
+  </div>
+
+</section>
+
+
+<script>
+
+(function(){
+
+  const hero=document.querySelector("#hero");
+  if(!hero) return;
+
+  const imageContainer=hero.querySelector(".hero-image");
+  const desktopImage=hero.querySelector(".hero-image-desktop");
+  const mobileImage=hero.querySelector(".hero-image-mobile");
+
+  let ticking=false;
+
+  function updateParallax(){
+
+    const rect=imageContainer.getBoundingClientRect();
+    const viewportHeight=window.innerHeight;
+
+    if(rect.bottom<0||rect.top>viewportHeight){
+      ticking=false;
+      return;
+    }
+
+    const progress=(viewportHeight-rect.top)/(viewportHeight+rect.height);
+    const offset=progress-0.5;
+
+    if(desktopImage){
+      desktopImage.style.transform=`translate3d(0,${offset*-180}px,0)`;
+    }
+
+    if(mobileImage){
+      mobileImage.style.transform=`translate3d(0,${offset*-120}px,0)`;
+    }
+
+    ticking=false;
+  }
+
+  function requestUpdate(){
+
+    if(!ticking){
+      requestAnimationFrame(updateParallax);
+      ticking=true;
+    }
+
+  }
+
+  window.addEventListener("scroll",requestUpdate,{passive:true});
+  window.addEventListener("resize",requestUpdate);
+
+  updateParallax();
+
+})();
+
+</script>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-edit="meta_title">Coronation</title>
+    <meta name="description" data-edit="seo_description" content="Your smart finance companion" />
+    <link rel="icon" id="favicon" href="" />
+    <meta property="og:title"       id="og-title"       content="Coronation" />
+    <meta property="og:description" id="og-description" content="Your smart finance companion" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{margin:0;font-family:'Outfit',sans-serif}
+
+        /* NAVBAR */
+        .navbar{width:100%;height:82px;background:transparent;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:fixed;top:0;left:0;z-index:10;mix-blend-mode:difference;transition:background .3s}
+        .navbar.scrolled{background:#fff;mix-blend-mode:normal}
+        .nav-logo{font-size:23px;font-weight:600;letter-spacing:1px;color:#fff;text-decoration:none}
+        .navbar.scrolled .nav-logo,.navbar.scrolled .nav-links a:not(.nav-cta){color:#202020}
+        .nav-links{display:flex;align-items:center;gap:38px}
+        .nav-links a{font-size:13px;font-weight:300;letter-spacing:1.2px;text-transform:uppercase;color:#fff;text-decoration:none;transition:opacity .3s}
+        .nav-links a:hover{opacity:.55}
+        .nav-links .nav-cta{padding:13px 22px;background:transparent;color:#fff;border:1px solid #fff;transition:background .3s,color .3s}
+        .navbar.scrolled .nav-links .nav-cta{background:#202020;color:#fff;border-color:#202020}
+        .nav-links .nav-cta:hover{background:transparent;color:#fff;opacity:1}
+        .navbar.scrolled .nav-links .nav-cta:hover{background:#fff;color:#202020}
+        .nav-toggle,.nav-close{display:none}
+
+        @media(max-width:768px){
+        .navbar{height:72px;padding:0 22px}
+        .nav-logo{font-size:20px}
+        .nav-toggle{width:36px;height:36px;padding:8px 4px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:7px;cursor:pointer}
+        .nav-toggle span{width:27px;height:1.5px;background:#fff;display:block}
+        .nav-links{position:fixed;inset:0;background:#fff;z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:30px;padding:100px 28px 110px;transform:translateX(100%);visibility:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),visibility .4s}
+        .nav-links.active{transform:translateX(0);visibility:visible}
+        .navbar.menu-open{mix-blend-mode:normal}
+        .navbar.menu-open .nav-logo,.navbar.menu-open .nav-links a:not(.nav-cta){color:#202020}
+        .navbar.menu-open .nav-links .nav-cta{background:#202020;color:#fff;border-color:#202020}
+        .nav-links a{font-size:24px;letter-spacing:.5px;font-weight:300}
+        .nav-links .nav-cta{position:absolute;bottom:28px;left:28px;right:28px;text-align:center;font-size:13px;padding:17px 20px}
+        .nav-close{position:absolute;top:22px;right:24px;display:block;border:0;background:none;font-size:38px;font-weight:300;line-height:1;cursor:pointer;color:#202020}
+        }
+
+        .footer{width:100%;display:grid;grid-template-columns:1fr 1fr;background:#fff;color:#202020;border-top:1px solid #b69a5a;border-bottom:1px solid #b69a5a}
+        .footer-left{padding:45px 4%;border-right:1px solid #b69a5a;display:flex;align-items:flex-start}
+        .footer-logo{font-size:22px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#202020;text-decoration:none}
+        .footer-right{padding:45px 4% 25px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+        .footer-contact{display:grid;grid-template-columns:1fr 1fr;gap:35px 25px}
+        .footer-contact-item{display:flex;flex-direction:column;gap:10px}
+        .footer-label{font-size:10px;font-weight:500;letter-spacing:1.5px;color:#999}
+        .footer-contact-item a,.footer-contact-item p{margin:0;color:#202020;font-size:14px;font-weight:300;text-decoration:none;line-height:1.7}
+        .footer-address{grid-column:1/-1}
+        .footer-copyright{margin-top:55px;font-size:15px;font-weight:300;color:#777;line-height:1.7}
+        .footer-copyright a{color:#b69a5a;text-decoration:none;transition:color .2s ease}
+        .footer-copyright a:hover{color:#202020}
+        @media(max-width:768px){
+        .footer{grid-template-columns:1fr;border-top:1px solid #b69a5a;border-bottom:1px solid #b69a5a}
+        .footer-left{padding:35px 4% 25px;border-right:0}
+        .footer-right{padding:25px 4% 35px;min-height:auto}
+        .footer-contact{grid-template-columns:1fr;gap:25px}
+        .footer-address{grid-column:auto}
+        .footer-copyright{margin-top:45px}
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+    <a href="#" class="nav-logo" data-edit="nav_logo">CORONATION</a>
+
+    <div class="nav-links" id="navMenu">
+        <button class="nav-close" id="navClose" aria-label="Close menu">×</button>
+        <a href="#about" data-edit="nav_link_1">About us</a>
+        <a href="#services" data-edit="nav_link_2">Services</a>
+        <a href="#contact" data-edit="nav_link_3">Contact</a>
+        <a href="#contact" class="nav-cta" data-edit="nav_cta">Book consultation</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+    </button>
+    </nav>
+
+    <!-- block:hero -->
+    <!-- block:about -->
+    <!-- block:stats -->
+    <!-- block:services -->
+    <!-- block:philosophy -->
+    <!-- block:testimonials -->
+    <!-- block:contact -->
+
+    <footer class="footer">
+        <div class="footer-left">
+            <a href="#" class="footer-logo" data-edit="footer_company">CORONATION</a>
+        </div>
+        <div class="footer-right">
+            <div class="footer-contact">
+            <div class="footer-contact-item">
+                <span class="footer-label">PHONE</span>
+                <a href="tel:+27110000000">+27 11 000 0000</a>
+            </div>
+            <div class="footer-contact-item">
+                <span class="footer-label">EMAIL</span>
+                <a href="mailto:hello@coronation.co.za">hello@coronation.co.za</a>
+            </div>
+            <div class="footer-contact-item footer-address">
+                <span class="footer-label">ADDRESS</span>
+                <p>123 Sandton Drive, Sandton, Johannesburg, South Africa</p>
+            </div>
+            </div>
+            <div class="footer-copyright">
+            <span data-edit="footer_year">@2026</span> <span data-edit="footer_copyright_company">Coronation</span>. Powered and secured by <a href="https://squarreonline.vercel.app" target="_blank" rel="noopener noreferrer">Squarredesk</a>.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navMenu=document.querySelector('#navMenu');
+        const navbar=document.querySelector('.navbar');
+        const navToggle=document.querySelector('#navToggle');
+        const navClose=document.querySelector('#navClose');
+
+        function closeNav(){
+        navMenu.classList.remove('active');
+        navbar.classList.remove('menu-open');
+        navToggle.setAttribute('aria-expanded','false');
+        document.body.style.overflow='';
+        }
+
+        navToggle.addEventListener('click',()=>{
+        navMenu.classList.add('active');
+        navbar.classList.add('menu-open');
+        navToggle.setAttribute('aria-expanded','true');
+        document.body.style.overflow='hidden';
+        });
+
+        navClose.addEventListener('click',closeNav);
+
+        navMenu.querySelectorAll('a').forEach(link=>{
+        link.addEventListener('click',closeNav);
+        });
+        
+        function updateNavbar(){
+        navbar.classList.toggle('scrolled',window.scrollY>0);
+        }
+
+        window.addEventListener('scroll',updateNavbar,{passive:true});
+        updateNavbar();
+        
+        const revealObserver=new IntersectionObserver((entries,observer)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+            }
+        });
+        },{threshold:.15});
+
+        document.querySelectorAll('.about-section .reveal-item').forEach(item=>{
+        revealObserver.observe(item);
+        });
+
+        const statsSection=document.querySelector('.stats-section');
+        const statsRevealObserver=new IntersectionObserver((entries,observer)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+            }
+        });
+        },{threshold:.12});
+
+        statsSection.querySelectorAll('.reveal-stat').forEach(item=>{
+        statsRevealObserver.observe(item);
+        });
+
+        const statsImageOne=statsSection.querySelector('.stats-image-one img');
+        const statsImageTwo=statsSection.querySelector('.stats-image-two img');
+
+        function updateStatsParallax(){
+        const rect=statsSection.getBoundingClientRect();
+        const progress=Math.min(1,Math.max(0,(window.innerHeight-rect.top)/(window.innerHeight+rect.height)));
+        const movement=(progress-.5)*100;
+        statsImageOne.style.transform=`translateY(${-movement}px)`;
+        statsImageTwo.style.transform=`translateY(${movement}px)`;
+        }
+
+        window.addEventListener('scroll',updateStatsParallax,{passive:true});
+        window.addEventListener('resize',updateStatsParallax);
+        updateStatsParallax();
+
+        const serviceRevealObserver=new IntersectionObserver((entries,observer)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+            }
+        });
+        },{threshold:.1});
+
+        document.querySelectorAll('.services-section .reveal-service').forEach(item=>{
+        serviceRevealObserver.observe(item);
+        });
+
+        const philosophyObserver=new IntersectionObserver((entries,observer)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+            }
+        });
+        },{threshold:.1});
+
+        document.querySelectorAll('.philosophy-section .reveal-philosophy,.philosophy-section .philosophy-divider').forEach(item=>{
+        philosophyObserver.observe(item);
+        });
+
+        const testimonialSection=document.querySelector('.testimonials-section');
+        const testimonialBackground=document.querySelector('.testimonials-background');
+
+        function updateTestimonialParallax(){
+        const rect=testimonialSection.getBoundingClientRect();
+        const movement=-rect.top/3;
+        testimonialBackground.style.transform=`translateY(${movement}px)`;
+        }
+
+        window.addEventListener('scroll',updateTestimonialParallax,{passive:true});
+        window.addEventListener('resize',updateTestimonialParallax);
+        updateTestimonialParallax();
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<style>
+    .hero{height:100vh;min-height:600px;position:relative;overflow:hidden;background:url('hero.png') center/cover no-repeat}
+    .hero-content{position:absolute;bottom:9%;left:0;width:100%;z-index:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:0 6%}
+    .hero-content h1{margin:0 0 16px;color:#fff;font-size:clamp(36px,5vw,64px);font-weight:400;line-height:1.1;text-transform:uppercase}
+    .hero-description{max-width:540px;margin:0 0 25px;color:#fff;font-size:16px;font-weight:300;line-height:1.6}
+    .hero-cta a{display:inline-flex;align-items:center;justify-content:center;padding:15px 32px;border:1px solid #af8b59;color:#fff;background:#af8b59;text-decoration:none;font-size:13px;font-weight:400;letter-spacing:1.2px;text-transform:uppercase;transition:background .3s,color .3s}
+    .hero-cta a:hover{background:transparent;color:#af8b59}
+
+    @media(max-width:768px){
+    .hero{height:100svh;min-height:550px}
+    .hero-content{bottom:8%;align-items:center;text-align:center;padding:0 22px}
+    .hero-content h1{font-size:40px}
+    .hero-description{font-size:14px;margin-bottom:20px}
+    .hero-cta a{padding:13px 26px}
+    }
+</style>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-edit="hero_title">Maximising returns</h1>
+        <p class="hero-description" data-edit="hero_description">Thoughtful investment management to help you build lasting wealth and create a more secure financial future.</p>
+        <div class="hero-cta">
+        <a href="#about" data-edit="hero_cta">Learn more</a>
+        </div>
+    </div>
+</section>

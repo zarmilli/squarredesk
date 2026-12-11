@@ -1,0 +1,107 @@
+
+<style>
+/* ===== ABOUT ===== */
+.about{
+  width:100%;
+  background:var(--white);
+  padding:120px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.about-inner{
+  width:100%;
+  max-width:850px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.about h2{
+  font-size:clamp(30px,2.5vw,52px);
+  font-weight:400;
+  line-height:1.1;
+  letter-spacing:0.035em;
+  text-transform:uppercase;
+  color:var(--text-dark);
+  margin:0 0 24px;
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 0.9s ease,transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+
+.about p{
+  font-size:clamp(15px,1.4vw,18px);
+  font-weight:300;
+  line-height:1.9;
+  color:var(--text-mid);
+  max-width:720px;
+  margin:0 auto;
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 0.9s ease 0.2s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s;
+}
+
+/* Reveal */
+.about.visible h2,
+.about.visible p{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .about{
+    padding:90px 24px;
+  }
+
+  .about h2{
+    margin-bottom:18px;
+  }
+
+  .about p{
+    line-height:1.8;
+  }
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  .about h2,
+  .about p{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
+</style>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-inner">
+
+    <h2 data-edit="about_title">The Craft of Seamless Extensions</h2>
+
+    <p data-edit="about_description">
+      We believe that luxury hair extensions should be an empowering luxury. At Velora Strands, we combine premium ethically sourced materials with masterful techniques to create looks that are as healthy as they are beautiful, ensuring your transformation is as sustainable as it is stunning.
+    </p>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  const section=document.querySelector("#about");
+  if(!section) return;
+
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        section.classList.add("visible");
+        observer.unobserve(section);
+      }
+    });
+  },{threshold:0.2});
+
+  observer.observe(section);
+})();
+</script>
